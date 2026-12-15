@@ -12,7 +12,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 87%; scroll-snap-type: y proximity; scroll-behavior: smooth; }
+html { font-size: 87%; scroll-behavior: smooth; }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -29,6 +29,7 @@ body {
 
 /* ---------- Slides: one flat tone each ---------- */
 .slide {
+  scroll-snap-align: start;
   background: var(--bg);
   color: var(--fg);
   min-height: 100vh;
@@ -56,6 +57,7 @@ body {
 .hands    { --bg: var(--green);  --fg: var(--cream); }
 .oral     { --bg: var(--orange); --fg: var(--navy); }
 .behavior { --bg: var(--navy);   --fg: var(--cream); }
+.logs     { --bg: var(--cream);  --fg: var(--navy); }
 
 .intro h1 {
   font-size: clamp(2.8rem, 9vw, 8rem);
@@ -105,6 +107,36 @@ figure::after {
 }
 figure:hover::after, figure:focus-within::after { opacity: 1; transform: none; }
 
+/* ---------- Observation Logs ---------- */
+.log-group { display: flex; flex-direction: column; gap: 1.6rem; }
+.log-group h3 {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  letter-spacing: -.01em; line-height: 1.2;
+}
+.log-group .tag {
+  display: inline-block; padding: .25rem 1rem; border-radius: 999px;
+  background: var(--orange); color: var(--navy);
+  font-size: .85em; font-weight: 700; letter-spacing: 0;
+}
+.log-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw;
+}
+.log-grid figure { position: relative; }
+
+.log-closing {
+  max-width: 58rem; display: flex; flex-direction: column;
+  align-items: flex-start; gap: 1.8rem;
+}
+.log-closing p { font-size: 1.4rem; line-height: 1.55; }
+.file-btn {
+  display: inline-block; padding: .9rem 1.8rem; border-radius: 999px;
+  background: var(--navy); color: var(--cream);
+  font-size: 1.05rem; font-weight: 700; text-decoration: none;
+  transition: transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease);
+}
+.file-btn:hover { background: var(--orange); color: var(--navy); transform: translateY(-3px); }
+
 /* ---------- Scroll transitions ---------- */
 .reveal { opacity: 0; transform: translateY(60px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
 .slide h2.reveal { transform: translateX(-40px); }
@@ -142,6 +174,7 @@ figure:hover::after, figure:focus-within::after { opacity: 1; transform: none; }
   .artifact, .artifact.flip { flex-direction: column; gap: 1.5rem; }
   .artifact .text, .artifact.flip .text { text-align: left; max-width: none; }
   .slide { padding: 7rem 6vw; gap: 7vh; }
+  .log-grid { grid-template-columns: 1fr; gap: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
